@@ -48,8 +48,9 @@ function HomePage() {
           </h1>
 
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-(--sea-ink-soft) sm:text-lg">
-            Pick a library, scan patterns, copy source, and iterate fast—with a consistent
-            theme, responsive layout, and a pleasant “demo gallery” vibe.
+            Pick a library, scan patterns, copy source, and iterate fast—with a
+            consistent theme, responsive layout, and a pleasant “demo gallery”
+            vibe.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -91,7 +92,10 @@ function HomePage() {
         >
           <div className="flex items-start gap-4">
             <div className="rounded-2xl border border-(--line) bg-[color-mix(in_oklab,var(--surface-strong)_68%,transparent)] p-3">
-              <ChartColumnBig className="h-5 w-5 text-(--lagoon-deep)" aria-hidden="true" />
+              <ChartColumnBig
+                className="h-5 w-5 text-(--lagoon-deep)"
+                aria-hidden="true"
+              />
             </div>
             <div className="min-w-0">
               <div className="island-kicker">Recharts</div>
@@ -99,12 +103,15 @@ function HomePage() {
                 Practical primitives
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-(--sea-ink-soft)">
-                Line, bar, area, pie, scatter, composed—each with a themed tooltip and
-                clean JSX you can paste into your app.
+                Line, bar, area, pie, scatter, composed—each with a themed
+                tooltip and clean JSX you can paste into your app.
               </p>
               <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-(--sea-ink)">
                 Open gallery
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </div>
             </div>
           </div>
@@ -125,19 +132,25 @@ function HomePage() {
                 Themed options
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-(--sea-ink-soft)">
-                A gallery of Highcharts configs styled with CSS variables so the charts
-                naturally match light/dark mode.
+                A gallery of Highcharts configs styled with CSS variables so the
+                charts naturally match light/dark mode.
               </p>
               <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-(--sea-ink)">
                 Open gallery
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </div>
             </div>
           </div>
         </Link>
       </section>
 
-      <section className="mt-6 island-shell rise-in p-5 sm:p-6" style={{ animationDelay: '210ms' }}>
+      <section
+        className="mt-6 island-shell rise-in p-5 sm:p-6"
+        style={{ animationDelay: '210ms' }}
+      >
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl">
             <div className="island-kicker">What you get</div>
@@ -145,8 +158,8 @@ function HomePage() {
               A tiny app that’s optimized for learning.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-(--sea-ink-soft)">
-              Each gallery is designed to be scanned quickly: the rendered chart sits next
-              to the code that made it.
+              Each gallery is designed to be scanned quickly: the rendered chart
+              sits next to the code that made it.
             </p>
           </div>
 
@@ -157,7 +170,9 @@ function HomePage() {
               description="One-click copy for every example."
             />
             <MiniFeature
-              icon={<MousePointerClick className="h-4 w-4" aria-hidden="true" />}
+              icon={
+                <MousePointerClick className="h-4 w-4" aria-hidden="true" />
+              }
               title="Fast navigation"
               description="Intent preloading via the router."
             />
@@ -185,7 +200,9 @@ function MiniFeature({
         </div>
         <div className="min-w-0">
           <div className="text-sm font-semibold text-(--sea-ink)">{title}</div>
-          <div className="mt-1 text-xs leading-relaxed text-(--sea-ink-soft)">{description}</div>
+          <div className="mt-1 text-xs leading-relaxed text-(--sea-ink-soft)">
+            {description}
+          </div>
         </div>
       </div>
     </div>

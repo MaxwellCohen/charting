@@ -71,7 +71,9 @@ export default function DemoChartCard({
     <section className="island-shell p-4 sm:p-6">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h2 className="display-title text-xl font-semibold tracking-tight">{title}</h2>
+          <h2 className="display-title text-xl font-semibold tracking-tight">
+            {title}
+          </h2>
           {description ? (
             <p className="mt-1 text-sm leading-relaxed text-(--sea-ink-soft)">
               {description}
@@ -90,4 +92,3 @@ export default function DemoChartCard({
     </section>
   )
 }
-

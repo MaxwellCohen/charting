@@ -570,9 +570,9 @@ const options: Highcharts.Options = {
                 Examples Gallery
               </h1>
               <p className="mt-2 max-w-3xl text-(--sea-ink-soft)">
-                One page with multiple Highcharts primitives (line, column, bar, area,
-                pie, scatter) plus a composed (column + spline) example and the
-                options source for each.
+                One page with multiple Highcharts primitives (line, column, bar,
+                area, pie, scatter) plus a composed (column + spline) example
+                and the options source for each.
               </p>
             </div>
           </div>
@@ -598,4 +598,3 @@ const options: Highcharts.Options = {
     </main>
   )
 }
-

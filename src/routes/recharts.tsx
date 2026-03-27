@@ -1,6 +1,9 @@
 import { useMemo } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import type { ValueType, NameType } from 'recharts/types/component/DefaultTooltipContent'
+import type {
+  ValueType,
+  NameType,
+} from 'recharts/types/component/DefaultTooltipContent'
 import {
   ResponsiveContainer,
   LineChart,
@@ -66,13 +69,18 @@ function TooltipBody({
             (payload[idx] as any)?.payload?.color ??
             (payload[idx] as any)?.payload?.fill
           return (
-            <div key={`${String(p.name)}-${idx}`} className="flex items-center gap-2">
+            <div
+              key={`${String(p.name)}-${idx}`}
+              className="flex items-center gap-2"
+            >
               <span
                 aria-hidden="true"
                 className="inline-block h-2 w-2 rounded-full"
                 style={{
                   backgroundColor:
-                    typeof markerColor === 'string' ? markerColor : 'var(--line)',
+                    typeof markerColor === 'string'
+                      ? markerColor
+                      : 'var(--line)',
                 }}
               />
               <span className="text-(--sea-ink-soft)">
@@ -315,7 +323,10 @@ function RechartsExamplesPage() {
 </ResponsiveContainer>`,
         render: (
           <ResponsiveContainer width="100%" height={320}>
-            <LineChart data={lineData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+            <LineChart
+              data={lineData}
+              margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
+            >
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
@@ -400,7 +411,10 @@ function RechartsExamplesPage() {
 </ResponsiveContainer>`,
         render: (
           <ResponsiveContainer width="100%" height={320}>
-            <BarChart data={barData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+            <BarChart
+              data={barData}
+              margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
+            >
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
@@ -478,7 +492,10 @@ function RechartsExamplesPage() {
 </ResponsiveContainer>`,
         render: (
           <ResponsiveContainer width="100%" height={320}>
-            <AreaChart data={areaData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+            <AreaChart
+              data={areaData}
+              margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
+            >
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
@@ -639,7 +656,12 @@ function RechartsExamplesPage() {
                 wrapperStyle={tooltipWrapperStyle}
                 contentStyle={tooltipContentStyle}
                 content={<TooltipBody />}
-                cursor={<Rectangle fill="rgba(79,184,178,0.10)" stroke="var(--line)" />}
+                cursor={
+                  <Rectangle
+                    fill="rgba(79,184,178,0.10)"
+                    stroke="var(--line)"
+                  />
+                }
               />
               <Scatter name="Points" data={scatterData} fill="var(--chart-2)">
                 {scatterData.map((entry, idx) => (
@@ -702,7 +724,10 @@ function RechartsExamplesPage() {
 </ResponsiveContainer>`,
         render: (
           <ResponsiveContainer width="100%" height={320}>
-            <ComposedChart data={composedData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+            <ComposedChart
+              data={composedData}
+              margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
+            >
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
@@ -785,7 +810,10 @@ function RechartsExamplesPage() {
 </ResponsiveContainer>`,
         render: (
           <ResponsiveContainer width="100%" height={320}>
-            <RadarChart data={radarData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+            <RadarChart
+              data={radarData}
+              margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
+            >
               <PolarGrid stroke="var(--line)" strokeDasharray="3 3" />
               <PolarAngleAxis
                 dataKey="subject"
@@ -861,7 +889,11 @@ function RechartsExamplesPage() {
 </ResponsiveContainer>`,
         render: (
           <ResponsiveContainer width="100%" height={320}>
-            <RadialBarChart data={radialBarData} innerRadius="20%" outerRadius="80%">
+            <RadialBarChart
+              data={radialBarData}
+              innerRadius="20%"
+              outerRadius="80%"
+            >
               <PolarGrid stroke="var(--line)" strokeDasharray="3 3" />
               <PolarAngleAxis
                 type="category"
@@ -880,7 +912,12 @@ function RechartsExamplesPage() {
                 content={<TooltipBody />}
               />
               <Legend wrapperStyle={{ color: 'var(--sea-ink-soft)' }} />
-              <RadialBar dataKey="value" name="Value" fill="var(--chart-2)" background />
+              <RadialBar
+                dataKey="value"
+                name="Value"
+                fill="var(--chart-2)"
+                background
+              />
             </RadialBarChart>
           </ResponsiveContainer>
         ),
@@ -927,7 +964,12 @@ function RechartsExamplesPage() {
                 content={<TooltipBody />}
               />
               <Legend wrapperStyle={{ color: 'var(--sea-ink-soft)' }} />
-              <Funnel dataKey="value" nameKey="name" fill="var(--chart-2)" stroke="var(--line)" />
+              <Funnel
+                dataKey="value"
+                nameKey="name"
+                fill="var(--chart-2)"
+                stroke="var(--line)"
+              />
             </FunnelChart>
           </ResponsiveContainer>
         ),
@@ -1101,9 +1143,9 @@ function RechartsExamplesPage() {
                 Examples Gallery
               </h1>
               <p className="mt-2 max-w-3xl text-(--sea-ink-soft)">
-                One page with multiple Recharts primitives (line, bar, area, pie, scatter,
-                composed, radar, radial bar, funnel, sankey, treemap) plus the JSX source for
-                each.
+                One page with multiple Recharts primitives (line, bar, area,
+                pie, scatter, composed, radar, radial bar, funnel, sankey,
+                treemap) plus the JSX source for each.
               </p>
             </div>
           </div>
@@ -1125,4 +1167,3 @@ function RechartsExamplesPage() {
     </main>
   )
 }
-

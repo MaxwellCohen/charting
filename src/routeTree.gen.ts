@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RechartsRouteImport } from './routes/recharts'
+import { Route as InterviewRouteImport } from './routes/interview'
 import { Route as HighchartsRouteImport } from './routes/highcharts'
 import { Route as IndexRouteImport } from './routes/index'
 
 const RechartsRoute = RechartsRouteImport.update({
   id: '/recharts',
   path: '/recharts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterviewRoute = InterviewRouteImport.update({
+  id: '/interview',
+  path: '/interview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HighchartsRoute = HighchartsRouteImport.update({
@@ -32,30 +38,34 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/highcharts': typeof HighchartsRoute
+  '/interview': typeof InterviewRoute
   '/recharts': typeof RechartsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/highcharts': typeof HighchartsRoute
+  '/interview': typeof InterviewRoute
   '/recharts': typeof RechartsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/highcharts': typeof HighchartsRoute
+  '/interview': typeof InterviewRoute
   '/recharts': typeof RechartsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/highcharts' | '/recharts'
+  fullPaths: '/' | '/highcharts' | '/interview' | '/recharts'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/highcharts' | '/recharts'
-  id: '__root__' | '/' | '/highcharts' | '/recharts'
+  to: '/' | '/highcharts' | '/interview' | '/recharts'
+  id: '__root__' | '/' | '/highcharts' | '/interview' | '/recharts'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HighchartsRoute: typeof HighchartsRoute
+  InterviewRoute: typeof InterviewRoute
   RechartsRoute: typeof RechartsRoute
 }
 
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/recharts'
       fullPath: '/recharts'
       preLoaderRoute: typeof RechartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interview': {
+      id: '/interview'
+      path: '/interview'
+      fullPath: '/interview'
+      preLoaderRoute: typeof InterviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/highcharts': {
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HighchartsRoute: HighchartsRoute,
+  InterviewRoute: InterviewRoute,
   RechartsRoute: RechartsRoute,
 }
 export const routeTree = rootRouteImport
