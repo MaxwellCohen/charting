@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["import", "typescript", "unicorn", "react"],
+  "rules": {
+    "semi": ["error", "always"],
+    "import/no-cycle": "off",
+    "typescript/array-type": "off",
+    "typescript/require-await": "off"
+  },
+  "ignorePatterns": ["node_modules/", "dist/", "build/"]
+}
