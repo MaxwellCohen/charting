@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import type {
   ValueType,
@@ -37,6 +37,9 @@ import {
   Rectangle,
 } from 'recharts'
 import DemoChartCard from '../components/DemoChartCard'
+import GalleryToolbar from '../components/GalleryToolbar'
+import { useResolvedTheme } from '../hooks/useResolvedTheme'
+import { filterGalleryItems } from '../lib/gallery'
 
 type TooltipPayloadItem = {
   value?: ValueType
@@ -111,10 +114,23 @@ const tooltipWrapperStyle: React.CSSProperties = {
 }
 
 export const Route = createFileRoute('/recharts')({
+  head: () => ({
+    meta: [
+      { title: 'Recharts examples · Charting App' },
+      {
+        name: 'description',
+        content:
+          'Recharts gallery with copyable JSX for line, bar, area, pie, scatter, composed, radar, funnel, sankey, and treemap charts.',
+      },
+    ],
+  }),
   component: RechartsExamplesPage,
 })
 
 function RechartsExamplesPage() {
+  const theme = useResolvedTheme()
+  const [query, setQuery] = useState('')
+
   const lineData = useMemo(
     () => [
       { name: 'Jan', uv: 4000, pv: 2400, amt: 2400, color: 'var(--chart-1)' },
@@ -1132,6 +1148,11 @@ function RechartsExamplesPage() {
     ],
   )
 
+  const visibleExamples = useMemo(
+    () => filterGalleryItems(examples, query),
+    [examples, query],
+  )
+
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
       <header className="mb-5">
@@ -1152,17 +1173,31 @@ function RechartsExamplesPage() {
         </div>
       </header>
 
+      <GalleryToolbar
+        items={examples}
+        visibleItems={visibleExamples}
+        query={query}
+        onQueryChange={setQuery}
+      />
+
       <div className="space-y-6">
-        {examples.map((e) => (
-          <DemoChartCard
-            key={e.id}
-            title={e.title}
-            description={e.description}
-            source={e.source}
-          >
-            {e.render}
-          </DemoChartCard>
-        ))}
+        {visibleExamples.length === 0 ? (
+          <p className="island-shell p-5 text-sm text-(--sea-ink-soft)">
+            No charts match “{query.trim()}”. Try another keyword.
+          </p>
+        ) : (
+          visibleExamples.map((e) => (
+            <DemoChartCard
+              key={`${e.id}-${theme}`}
+              id={e.id}
+              title={e.title}
+              description={e.description}
+              source={e.source}
+            >
+              {e.render}
+            </DemoChartCard>
+          ))
+        )}
       </div>
     </main>
   )

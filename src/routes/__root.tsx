@@ -33,7 +33,12 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Charting App',
+      },
+      {
+        name: 'description',
+        content:
+          'A chart playground for Recharts and Highcharts with copyable source examples.',
       },
     ],
     links: [

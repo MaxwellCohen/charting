@@ -1,49 +1,34 @@
+import { useState } from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 import { createFileRoute } from '@tanstack/react-router'
 import DemoChartCard from '../components/DemoChartCard'
-
-function sharedChartOptions(): Highcharts.Options {
-  return {
-    chart: {
-      backgroundColor: 'transparent',
-    },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    legend: {
-      itemStyle: { color: 'var(--sea-ink-soft)' },
-    },
-    title: { text: '' },
-    xAxis: {
-      gridLineColor: 'var(--line)',
-      labels: {
-        style: { color: 'var(--sea-ink-soft)' },
-      },
-      lineColor: 'var(--line)',
-    },
-    yAxis: {
-      gridLineColor: 'var(--line)',
-      labels: {
-        style: { color: 'var(--sea-ink-soft)' },
-      },
-      title: { text: '' },
-      lineColor: 'var(--line)',
-    },
-    tooltip: {
-      backgroundColor: 'var(--surface-strong)',
-      borderColor: 'var(--line)',
-      borderWidth: 1,
-      shadow: false,
-      style: { color: 'var(--foreground)' },
-    },
-  }
-}
+import GalleryToolbar from '../components/GalleryToolbar'
+import { useResolvedTheme } from '../hooks/useResolvedTheme'
+import { filterGalleryItems } from '../lib/gallery'
+import {
+  buildBarChartOptions,
+  sharedChartOptions,
+} from '../lib/highcharts-shared'
 
 export const Route = createFileRoute('/highcharts')({
+  head: () => ({
+    meta: [
+      { title: 'Highcharts examples · Charting App' },
+      {
+        name: 'description',
+        content:
+          'Themed Highcharts gallery with copyable options for line, column, bar, area, pie, scatter, and composed charts.',
+      },
+    ],
+  }),
   component: HighchartsExamplesPage,
 })
 
 function HighchartsExamplesPage() {
+  const theme = useResolvedTheme()
+  const [query, setQuery] = useState('')
+
   const lineCategories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
   const lineUv = [4000, 3000, 2000, 2780, 1890, 2390]
   const linePv = [2400, 1398, 9800, 3908, 4800, 3800]
@@ -218,52 +203,20 @@ const options: Highcharts.Options = {
       id: 'bar',
       title: 'Bar chart',
       description: 'Horizontal bars with a second series.',
-      options: {
-        ...sharedChartOptions(),
-        chart: { type: 'bar', backgroundColor: 'transparent' },
-        xAxis: {
-          ...sharedChartOptions().xAxis,
-          title: { text: 'Value', style: { color: 'var(--sea-ink-soft)' } },
-        },
-        yAxis: {
-          ...sharedChartOptions().yAxis,
-          categories: barCategories,
-        },
-        plotOptions: {
-          bar: {
-            borderRadius: 8,
-            dataLabels: { enabled: false },
-          },
-          series: {
-            states: { hover: { brightness: 0.05 } },
-          },
-        },
-        tooltip: {
-          ...sharedChartOptions().tooltip,
-          pointFormat: '<b>{point.category}</b>: {point.y}',
-        },
-        series: [
-          {
-            name: 'Primary',
-            type: 'bar',
-            color: 'var(--chart-2)',
-            data: barSeriesA,
-          },
-          {
-            name: 'Secondary',
-            type: 'bar',
-            color: 'var(--chart-4)',
-            data: barSeriesB,
-          },
-        ],
-      },
+      options: buildBarChartOptions({
+        categories: barCategories,
+        seriesA: barSeriesA,
+        seriesB: barSeriesB,
+      }),
       source: `const barCategories = ['Mon','Tue','Wed','Thu','Fri']
 const barSeriesA = [120, 180, 140, 220, 170]
 const barSeriesB = [80, 150, 120, 200, 130]
 
 const options: Highcharts.Options = {
   chart: { type: 'bar' },
-  yAxis: { categories: barCategories },
+  // Categories stay on xAxis; Highcharts inverts the axes for bar charts.
+  xAxis: { categories: barCategories },
+  yAxis: { title: { text: 'Value' } },
   plotOptions: { bar: { borderRadius: 8 } },
   series: [
     { name: 'Primary', type: 'bar', color: 'var(--chart-2)', data: barSeriesA },
@@ -402,9 +355,7 @@ const options: Highcharts.Options = {
             dataLabels: {
               enabled: true,
               style: { color: 'var(--sea-ink-soft)' },
-              formatter: function () {
-                return this.point.name
-              },
+              format: '{point.name}',
             },
           },
         },
@@ -461,7 +412,7 @@ const options: Highcharts.Options = {
             name: 'Points',
             type: 'scatter',
             color: 'var(--chart-2)',
-            data: scatterPoints as unknown as Highcharts.SeriesScatterDataOptions,
+            data: scatterPoints.map(([x, y]) => [x, y]),
             marker: {
               radius: 5,
               fillColor: 'var(--chart-2)',
@@ -559,6 +510,8 @@ const options: Highcharts.Options = {
     },
   ]
 
+  const visibleExamples = filterGalleryItems(examples, query)
+
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
       <header className="mb-5">
@@ -579,21 +532,36 @@ const options: Highcharts.Options = {
         </div>
       </header>
 
+      <GalleryToolbar
+        items={examples}
+        visibleItems={visibleExamples}
+        query={query}
+        onQueryChange={setQuery}
+      />
+
       <div className="space-y-6">
-        {examples.map((e) => (
-          <DemoChartCard
-            key={e.id}
-            title={e.title}
-            description={e.description}
-            source={e.source}
-          >
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={e.options}
-              containerProps={{ style: { width: '100%', height: 320 } }}
-            />
-          </DemoChartCard>
-        ))}
+        {visibleExamples.length === 0 ? (
+          <p className="island-shell p-5 text-sm text-(--sea-ink-soft)">
+            No charts match “{query.trim()}”. Try another keyword.
+          </p>
+        ) : (
+          visibleExamples.map((e) => (
+            <DemoChartCard
+              key={e.id}
+              id={e.id}
+              title={e.title}
+              description={e.description}
+              source={e.source}
+            >
+              <HighchartsReact
+                key={theme}
+                highcharts={Highcharts}
+                options={e.options}
+                containerProps={{ style: { width: '100%', height: 320 } }}
+              />
+            </DemoChartCard>
+          ))
+        )}
       </div>
     </main>
   )

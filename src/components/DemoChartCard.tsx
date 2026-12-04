@@ -1,44 +1,37 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { copyText } from '../lib/clipboard'
 
 type DemoChartCardProps = {
+  id?: string
   title: string
   description?: string
   source: string
   children: React.ReactNode
 }
 
-async function copyText(text: string) {
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text)
-    return
-  }
-
-  // Fallback for older browsers / environments without Clipboard API.
-  const textarea = document.createElement('textarea')
-  textarea.value = text
-  textarea.setAttribute('readonly', 'true')
-  textarea.style.position = 'fixed'
-  textarea.style.top = '0'
-  textarea.style.left = '0'
-  textarea.style.opacity = '0'
-  document.body.appendChild(textarea)
-  textarea.select()
-  document.execCommand('copy')
-  document.body.removeChild(textarea)
-}
-
 function SourceCodeBlock({ source }: { source: string }) {
   const [copied, setCopied] = useState(false)
+  const [copyError, setCopyError] = useState(false)
+  const statusId = useId()
 
   async function onCopy() {
     try {
       await copyText(source)
       setCopied(true)
+      setCopyError(false)
       window.setTimeout(() => setCopied(false), 1500)
     } catch {
-      // If copying fails, we silently ignore; the user can still select & copy.
+      setCopied(false)
+      setCopyError(true)
+      window.setTimeout(() => setCopyError(false), 2000)
     }
   }
+
+  const statusMessage = copyError
+    ? 'Copy failed. Select the code and copy manually.'
+    : copied
+      ? 'Copied to clipboard.'
+      : ''
 
   return (
     <div>
@@ -49,10 +42,14 @@ function SourceCodeBlock({ source }: { source: string }) {
         <button
           type="button"
           onClick={onCopy}
+          aria-describedby={statusId}
           className="rounded-lg border border-(--line) bg-(--chip-bg) px-2 py-1 text-xs font-semibold text-(--sea-ink-soft) transition hover:bg-(--link-bg-hover)"
         >
-          {copied ? 'Copied' : 'Copy'}
+          {copied ? 'Copied' : copyError ? 'Copy failed' : 'Copy'}
         </button>
+      </div>
+      <div id={statusId} className="sr-only" aria-live="polite" role="status">
+        {statusMessage}
       </div>
       <pre className="overflow-auto rounded-xl border border-(--line) bg-[color-mix(in oklab,var(--surface-strong)_62%,black_18%)] p-4 text-xs leading-relaxed text-foreground">
         <code className="whitespace-pre">{source}</code>
@@ -62,13 +59,14 @@ function SourceCodeBlock({ source }: { source: string }) {
 }
 
 export default function DemoChartCard({
+  id,
   title,
   description,
   source,
   children,
 }: DemoChartCardProps) {
   return (
-    <section className="island-shell p-4 sm:p-6">
+    <section id={id} className="island-shell scroll-mt-36 p-4 sm:p-6">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
           <h2 className="display-title text-xl font-semibold tracking-tight">
