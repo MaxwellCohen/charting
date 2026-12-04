@@ -8,6 +8,7 @@ export function sharedChartOptions(): Highcharts.Options {
     },
     credits: { enabled: false },
     exporting: { enabled: false },
+    accessibility: { enabled: false },
     legend: {
       itemStyle: { color: 'var(--sea-ink-soft)' },
     },

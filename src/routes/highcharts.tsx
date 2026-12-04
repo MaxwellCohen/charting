@@ -334,6 +334,7 @@ const options: Highcharts.Options = {
         chart: { type: 'pie', backgroundColor: 'transparent' },
         credits: { enabled: false },
         exporting: { enabled: false },
+        accessibility: { enabled: false },
         title: { text: '' },
         legend: {
           itemStyle: { color: 'var(--sea-ink-soft)' },

@@ -6,6 +6,7 @@ describe('sharedChartOptions', () => {
     const options = sharedChartOptions()
     expect(options.credits).toEqual({ enabled: false })
     expect(options.exporting).toEqual({ enabled: false })
+    expect(options.accessibility).toEqual({ enabled: false })
     expect(options.chart?.backgroundColor).toBe('transparent')
   })
 })
