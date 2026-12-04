@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 import { createFileRoute } from '@tanstack/react-router'
@@ -510,10 +510,7 @@ const options: Highcharts.Options = {
     },
   ]
 
-  const visibleExamples = useMemo(
-    () => filterGalleryItems(examples, query),
-    [examples, query],
-  )
+  const visibleExamples = filterGalleryItems(examples, query)
 
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
