@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RechartsRouteImport } from './routes/recharts'
 import { Route as HighchartsRouteImport } from './routes/highcharts'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as IndexRouteImport } from './routes/index'
 
 const RechartsRoute = RechartsRouteImport.update({
@@ -23,6 +24,11 @@ const HighchartsRoute = HighchartsRouteImport.update({
   path: '/highcharts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -31,30 +37,34 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
   '/highcharts': typeof HighchartsRoute
   '/recharts': typeof RechartsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
   '/highcharts': typeof HighchartsRoute
   '/recharts': typeof RechartsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
   '/highcharts': typeof HighchartsRoute
   '/recharts': typeof RechartsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/highcharts' | '/recharts'
+  fullPaths: '/' | '/compare' | '/highcharts' | '/recharts'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/highcharts' | '/recharts'
-  id: '__root__' | '/' | '/highcharts' | '/recharts'
+  to: '/' | '/compare' | '/highcharts' | '/recharts'
+  id: '__root__' | '/' | '/compare' | '/highcharts' | '/recharts'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompareRoute: typeof CompareRoute
   HighchartsRoute: typeof HighchartsRoute
   RechartsRoute: typeof RechartsRoute
 }
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HighchartsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompareRoute: CompareRoute,
   HighchartsRoute: HighchartsRoute,
   RechartsRoute: RechartsRoute,
 }
