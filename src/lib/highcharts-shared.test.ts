@@ -17,8 +17,12 @@ describe('buildBarChartOptions', () => {
 
   it('puts categories on the xAxis (Highcharts inverts bar axes visually)', () => {
     const options = buildBarChartOptions({ categories, seriesA, seriesB })
-    const xAxis = Array.isArray(options.xAxis) ? options.xAxis[0] : options.xAxis
-    const yAxis = Array.isArray(options.yAxis) ? options.yAxis[0] : options.yAxis
+    const xAxis = Array.isArray(options.xAxis)
+      ? options.xAxis[0]
+      : options.xAxis
+    const yAxis = Array.isArray(options.yAxis)
+      ? options.yAxis[0]
+      : options.yAxis
 
     expect(options.chart?.type).toBe('bar')
     expect(xAxis?.categories).toEqual(categories)
@@ -29,7 +33,9 @@ describe('buildBarChartOptions', () => {
 
   it('labels the value axis and wires both series', () => {
     const options = buildBarChartOptions({ categories, seriesA, seriesB })
-    const yAxis = Array.isArray(options.yAxis) ? options.yAxis[0] : options.yAxis
+    const yAxis = Array.isArray(options.yAxis)
+      ? options.yAxis[0]
+      : options.yAxis
 
     expect(yAxis?.title).toMatchObject({ text: 'Value' })
     expect(options.series).toHaveLength(2)

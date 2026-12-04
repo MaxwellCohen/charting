@@ -32,7 +32,10 @@ export default function GalleryToolbar({
       </div>
 
       {visibleItems.length > 0 ? (
-        <nav aria-label="Jump to chart example" className="flex flex-wrap gap-2">
+        <nav
+          aria-label="Jump to chart example"
+          className="flex flex-wrap gap-2"
+        >
           {visibleItems.map((item) => (
             <a
               key={item.id}

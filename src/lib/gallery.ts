@@ -13,7 +13,8 @@ export function filterGalleryItems<T extends GalleryItem>(
   if (!normalized) return items
 
   return items.filter((item) => {
-    const haystack = `${item.id} ${item.title} ${item.description ?? ''}`.toLowerCase()
+    const haystack =
+      `${item.id} ${item.title} ${item.description ?? ''}`.toLowerCase()
     return haystack.includes(normalized)
   })
 }
