@@ -2,42 +2,10 @@ import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 import { createFileRoute } from '@tanstack/react-router'
 import DemoChartCard from '../components/DemoChartCard'
-
-function sharedChartOptions(): Highcharts.Options {
-  return {
-    chart: {
-      backgroundColor: 'transparent',
-    },
-    credits: { enabled: false },
-    exporting: { enabled: false },
-    legend: {
-      itemStyle: { color: 'var(--sea-ink-soft)' },
-    },
-    title: { text: '' },
-    xAxis: {
-      gridLineColor: 'var(--line)',
-      labels: {
-        style: { color: 'var(--sea-ink-soft)' },
-      },
-      lineColor: 'var(--line)',
-    },
-    yAxis: {
-      gridLineColor: 'var(--line)',
-      labels: {
-        style: { color: 'var(--sea-ink-soft)' },
-      },
-      title: { text: '' },
-      lineColor: 'var(--line)',
-    },
-    tooltip: {
-      backgroundColor: 'var(--surface-strong)',
-      borderColor: 'var(--line)',
-      borderWidth: 1,
-      shadow: false,
-      style: { color: 'var(--foreground)' },
-    },
-  }
-}
+import {
+  buildBarChartOptions,
+  sharedChartOptions,
+} from '../lib/highcharts-shared'
 
 export const Route = createFileRoute('/highcharts')({
   component: HighchartsExamplesPage,
@@ -218,52 +186,20 @@ const options: Highcharts.Options = {
       id: 'bar',
       title: 'Bar chart',
       description: 'Horizontal bars with a second series.',
-      options: {
-        ...sharedChartOptions(),
-        chart: { type: 'bar', backgroundColor: 'transparent' },
-        xAxis: {
-          ...sharedChartOptions().xAxis,
-          title: { text: 'Value', style: { color: 'var(--sea-ink-soft)' } },
-        },
-        yAxis: {
-          ...sharedChartOptions().yAxis,
-          categories: barCategories,
-        },
-        plotOptions: {
-          bar: {
-            borderRadius: 8,
-            dataLabels: { enabled: false },
-          },
-          series: {
-            states: { hover: { brightness: 0.05 } },
-          },
-        },
-        tooltip: {
-          ...sharedChartOptions().tooltip,
-          pointFormat: '<b>{point.category}</b>: {point.y}',
-        },
-        series: [
-          {
-            name: 'Primary',
-            type: 'bar',
-            color: 'var(--chart-2)',
-            data: barSeriesA,
-          },
-          {
-            name: 'Secondary',
-            type: 'bar',
-            color: 'var(--chart-4)',
-            data: barSeriesB,
-          },
-        ],
-      },
+      options: buildBarChartOptions({
+        categories: barCategories,
+        seriesA: barSeriesA,
+        seriesB: barSeriesB,
+      }),
       source: `const barCategories = ['Mon','Tue','Wed','Thu','Fri']
 const barSeriesA = [120, 180, 140, 220, 170]
 const barSeriesB = [80, 150, 120, 200, 130]
 
 const options: Highcharts.Options = {
   chart: { type: 'bar' },
-  yAxis: { categories: barCategories },
+  // Categories stay on xAxis; Highcharts inverts the axes for bar charts.
+  xAxis: { categories: barCategories },
+  yAxis: { title: { text: 'Value' } },
   plotOptions: { bar: { borderRadius: 8 } },
   series: [
     { name: 'Primary', type: 'bar', color: 'var(--chart-2)', data: barSeriesA },
@@ -402,9 +338,7 @@ const options: Highcharts.Options = {
             dataLabels: {
               enabled: true,
               style: { color: 'var(--sea-ink-soft)' },
-              formatter: function () {
-                return this.point.name
-              },
+              format: '{point.name}',
             },
           },
         },
@@ -461,7 +395,7 @@ const options: Highcharts.Options = {
             name: 'Points',
             type: 'scatter',
             color: 'var(--chart-2)',
-            data: scatterPoints as unknown as Highcharts.SeriesScatterDataOptions,
+            data: scatterPoints.map(([x, y]) => [x, y]),
             marker: {
               radius: 5,
               fillColor: 'var(--chart-2)',
