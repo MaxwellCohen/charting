@@ -1,17 +1,34 @@
+import { useMemo, useState } from 'react'
 import Highcharts from 'highcharts'
 import HighchartsReact from 'highcharts-react-official'
 import { createFileRoute } from '@tanstack/react-router'
 import DemoChartCard from '../components/DemoChartCard'
+import GalleryToolbar from '../components/GalleryToolbar'
+import { useResolvedTheme } from '../hooks/useResolvedTheme'
+import { filterGalleryItems } from '../lib/gallery'
 import {
   buildBarChartOptions,
   sharedChartOptions,
 } from '../lib/highcharts-shared'
 
 export const Route = createFileRoute('/highcharts')({
+  head: () => ({
+    meta: [
+      { title: 'Highcharts examples · Charting App' },
+      {
+        name: 'description',
+        content:
+          'Themed Highcharts gallery with copyable options for line, column, bar, area, pie, scatter, and composed charts.',
+      },
+    ],
+  }),
   component: HighchartsExamplesPage,
 })
 
 function HighchartsExamplesPage() {
+  const theme = useResolvedTheme()
+  const [query, setQuery] = useState('')
+
   const lineCategories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
   const lineUv = [4000, 3000, 2000, 2780, 1890, 2390]
   const linePv = [2400, 1398, 9800, 3908, 4800, 3800]
@@ -493,6 +510,11 @@ const options: Highcharts.Options = {
     },
   ]
 
+  const visibleExamples = useMemo(
+    () => filterGalleryItems(examples, query),
+    [examples, query],
+  )
+
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
       <header className="mb-5">
@@ -513,21 +535,36 @@ const options: Highcharts.Options = {
         </div>
       </header>
 
+      <GalleryToolbar
+        items={examples}
+        visibleItems={visibleExamples}
+        query={query}
+        onQueryChange={setQuery}
+      />
+
       <div className="space-y-6">
-        {examples.map((e) => (
-          <DemoChartCard
-            key={e.id}
-            title={e.title}
-            description={e.description}
-            source={e.source}
-          >
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={e.options}
-              containerProps={{ style: { width: '100%', height: 320 } }}
-            />
-          </DemoChartCard>
-        ))}
+        {visibleExamples.length === 0 ? (
+          <p className="island-shell p-5 text-sm text-(--sea-ink-soft)">
+            No charts match “{query.trim()}”. Try another keyword.
+          </p>
+        ) : (
+          visibleExamples.map((e) => (
+            <DemoChartCard
+              key={e.id}
+              id={e.id}
+              title={e.title}
+              description={e.description}
+              source={e.source}
+            >
+              <HighchartsReact
+                key={theme}
+                highcharts={Highcharts}
+                options={e.options}
+                containerProps={{ style: { width: '100%', height: 320 } }}
+              />
+            </DemoChartCard>
+          ))
+        )}
       </div>
     </main>
   )

@@ -9,6 +9,16 @@ import {
 } from 'lucide-react'
 
 export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      { title: 'Charting App · Recharts & Highcharts playground' },
+      {
+        name: 'description',
+        content:
+          'Explore Recharts and Highcharts demos with themed, copyable source examples.',
+      },
+    ],
+  }),
   component: HomePage,
 })
 
