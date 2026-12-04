@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CompareHighcharts from '../components/compare/CompareHighcharts'
 import CompareRecharts from '../components/compare/CompareRecharts'
 import { useResolvedTheme } from '../hooks/useResolvedTheme'
@@ -45,7 +45,16 @@ function ComparePage() {
     COMPARE_TYPE_META.find((item) => item.id === type) ?? COMPARE_TYPE_META[0]!
   const rechartsRef = useRef<HTMLDivElement>(null)
   const highchartsRef = useRef<HTMLDivElement>(null)
+  const exportStatusTimeoutRef = useRef<number | null>(null)
   const [exportStatus, setExportStatus] = useState('')
+
+  useEffect(() => {
+    return () => {
+      if (exportStatusTimeoutRef.current !== null) {
+        window.clearTimeout(exportStatusTimeoutRef.current)
+      }
+    }
+  }, [])
 
   async function exportSide(
     side: 'recharts' | 'highcharts',
@@ -58,7 +67,13 @@ function ComparePage() {
     } catch {
       setExportStatus(`Could not export the ${side} chart.`)
     }
-    window.setTimeout(() => setExportStatus(''), 2000)
+    if (exportStatusTimeoutRef.current !== null) {
+      window.clearTimeout(exportStatusTimeoutRef.current)
+    }
+    exportStatusTimeoutRef.current = window.setTimeout(() => {
+      setExportStatus('')
+      exportStatusTimeoutRef.current = null
+    }, 2000)
   }
 
   return (
@@ -76,7 +91,7 @@ function ComparePage() {
       </header>
 
       <div
-        role="tablist"
+        role="radiogroup"
         aria-label="Chart type"
         className="mb-5 flex flex-wrap gap-2"
       >
@@ -86,8 +101,8 @@ function ComparePage() {
             <button
               key={item.id}
               type="button"
-              role="tab"
-              aria-selected={selected}
+              role="radio"
+              aria-checked={selected}
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                 selected
                   ? 'border-(--lagoon-deep) bg-(--chip-bg) text-(--sea-ink)'

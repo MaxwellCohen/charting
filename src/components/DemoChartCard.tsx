@@ -77,6 +77,7 @@ export default function DemoChartCard({
   const [viewMode, setViewMode] = useState<ChartViewMode>('split')
   const [exportStatus, setExportStatus] = useState('')
   const chartRef = useRef<HTMLDivElement>(null)
+  const exportStatusTimeoutRef = useRef<number | null>(null)
   const viewStatusId = useId()
 
   useEffect(() => {
@@ -90,6 +91,9 @@ export default function DemoChartCard({
     window.addEventListener(CHART_VIEW_MODE_EVENT, onViewModeEvent)
     return () => {
       window.removeEventListener(CHART_VIEW_MODE_EVENT, onViewModeEvent)
+      if (exportStatusTimeoutRef.current !== null) {
+        window.clearTimeout(exportStatusTimeoutRef.current)
+      }
     }
   }, [])
 
@@ -106,7 +110,13 @@ export default function DemoChartCard({
     } catch {
       setExportStatus('PNG export failed.')
     }
-    window.setTimeout(() => setExportStatus(''), 2000)
+    if (exportStatusTimeoutRef.current !== null) {
+      window.clearTimeout(exportStatusTimeoutRef.current)
+    }
+    exportStatusTimeoutRef.current = window.setTimeout(() => {
+      setExportStatus('')
+      exportStatusTimeoutRef.current = null
+    }, 2000)
   }
 
   const showChart = viewMode === 'split' || viewMode === 'chart'
