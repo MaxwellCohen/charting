@@ -29,6 +29,15 @@ export default function Header() {
         >
           Highcharts
         </Link>
+        <Link
+          to="/compare"
+          search={{ type: 'line' }}
+          className={linkClass}
+          activeOptions={{ includeSearch: false }}
+          activeProps={{ className: `${linkClass} is-active` }}
+        >
+          Compare
+        </Link>
 
         <div className="ml-auto flex items-center">
           <ThemeToggle />

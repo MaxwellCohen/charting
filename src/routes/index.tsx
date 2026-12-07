@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ChartColumnBig,
   Code2,
+  Columns2,
   MousePointerClick,
   Palette,
   Sparkles,
@@ -78,6 +79,14 @@ function HomePage() {
               Explore Highcharts
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <Link
+              to="/compare"
+              search={{ type: 'line' }}
+              className="inline-flex items-center gap-2 rounded-xl border border-(--line) bg-transparent px-4 py-2.5 text-sm font-semibold text-(--sea-ink-soft) transition hover:bg-(--chip-bg)"
+            >
+              Compare libraries
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold tracking-wide text-(--sea-ink-soft) sm:text-sm">
@@ -85,16 +94,16 @@ function HomePage() {
               Copyable source blocks
             </span>
             <span className="rounded-full border border-(--chip-line) bg-(--chip-bg) px-3 py-1.5">
-              Theme toggle
+              PNG export
             </span>
             <span className="rounded-full border border-(--chip-line) bg-(--chip-bg) px-3 py-1.5">
-              Responsive charts
+              Side-by-side compare
             </span>
           </div>
         </div>
       </section>
 
-      <section className="mt-6 grid gap-4 md:grid-cols-2">
+      <section className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Link
           to="/recharts"
           className="feature-card rise-in group rounded-2xl border border-(--line) p-5 sm:p-6"
@@ -147,6 +156,39 @@ function HomePage() {
               </p>
               <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-(--sea-ink)">
                 Open gallery
+                <ArrowRight
+                  className="h-4 w-4 transition group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          to="/compare"
+          search={{ type: 'line' }}
+          className="feature-card rise-in group rounded-2xl border border-(--line) p-5 sm:p-6 md:col-span-2 lg:col-span-1"
+          style={{ animationDelay: '180ms' }}
+        >
+          <div className="flex items-start gap-4">
+            <div className="rounded-2xl border border-(--line) bg-[color-mix(in_oklab,var(--surface-strong)_68%,transparent)] p-3">
+              <Columns2
+                className="h-5 w-5 text-(--lagoon-deep)"
+                aria-hidden="true"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="island-kicker">Compare</div>
+              <h2 className="display-title mt-1 text-xl font-semibold tracking-tight">
+                Same data, both libraries
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-(--sea-ink-soft)">
+                Flip through shared chart types and see Recharts beside
+                Highcharts rendering one dataset each.
+              </p>
+              <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-(--sea-ink)">
+                Open compare
                 <ArrowRight
                   className="h-4 w-4 transition group-hover:translate-x-0.5"
                   aria-hidden="true"
