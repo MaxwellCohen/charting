@@ -33,6 +33,7 @@ export default function Header() {
           to="/compare"
           search={{ type: 'line' }}
           className={linkClass}
+          activeOptions={{ includeSearch: false }}
           activeProps={{ className: `${linkClass} is-active` }}
         >
           Compare

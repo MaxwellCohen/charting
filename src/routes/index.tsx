@@ -184,8 +184,8 @@ function HomePage() {
                 Same data, both libraries
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-(--sea-ink-soft)">
-                Flip through shared chart types and see Recharts JSX beside
-                Highcharts options with one dataset each.
+                Flip through shared chart types and see Recharts beside
+                Highcharts rendering one dataset each.
               </p>
               <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-(--sea-ink)">
                 Open compare

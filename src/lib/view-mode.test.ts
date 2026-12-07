@@ -46,4 +46,18 @@ describe('chart view mode storage', () => {
     setStoredChartViewMode('chart', storage)
     expect(getStoredChartViewMode(storage)).toBe('chart')
   })
+
+  it('survives storage that throws', () => {
+    const storage = {
+      getItem(): string | null {
+        throw new Error('SecurityError')
+      },
+      setItem() {
+        throw new Error('QuotaExceededError')
+      },
+    }
+
+    expect(getStoredChartViewMode(storage)).toBe('split')
+    expect(() => setStoredChartViewMode('source', storage)).not.toThrow()
+  })
 })

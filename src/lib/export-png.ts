@@ -44,6 +44,14 @@ export function prepareSvgForExport(
     clone.setAttribute('viewBox', `0 0 ${width} ${height}`)
   }
 
+  // The rasterized SVG is detached from the page, so inherited text styles
+  // (Recharts relies on them) must be copied onto the root.
+  if (typeof window !== 'undefined') {
+    const computed = getComputedStyle(svg)
+    if (computed.fontFamily) clone.style.fontFamily = computed.fontFamily
+    if (computed.fontSize) clone.style.fontSize = computed.fontSize
+  }
+
   const walk = (node: Element) => {
     for (const attr of Array.from(node.attributes)) {
       if (attr.value.includes('var(')) {
@@ -87,6 +95,9 @@ function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   })
 }
 
+/** Render at 2x so exports stay sharp on high-density displays. */
+const EXPORT_SCALE = 2
+
 async function svgToPngBlob(svg: SVGSVGElement): Promise<Blob> {
   const prepared = prepareSvgForExport(svg)
   const width = Number(prepared.getAttribute('width')) || 640
@@ -105,10 +116,11 @@ async function svgToPngBlob(svg: SVGSVGElement): Promise<Blob> {
     })
 
     const canvas = document.createElement('canvas')
-    canvas.width = width
-    canvas.height = height
+    canvas.width = width * EXPORT_SCALE
+    canvas.height = height * EXPORT_SCALE
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('Canvas is unavailable.')
+    ctx.scale(EXPORT_SCALE, EXPORT_SCALE)
 
     // Opaque backdrop so transparent chart exports stay readable.
     const isDark = document.documentElement.classList.contains('dark')

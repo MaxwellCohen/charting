@@ -70,6 +70,9 @@ describe('prepareSvgForExport', () => {
     svg.appendChild(rect)
     document.body.appendChild(svg)
 
+    svg.style.fontFamily = 'Manrope, sans-serif'
+    svg.style.fontSize = '12px'
+
     const prepared = prepareSvgForExport(svg, (name) =>
       name === '--chart-2' ? '#328f97' : '',
     )
@@ -78,6 +81,8 @@ describe('prepareSvgForExport', () => {
     expect(prepared.getAttribute('width')).toBe('200')
     expect(prepared.getAttribute('height')).toBe('100')
     expect(prepared.querySelector('rect')?.getAttribute('fill')).toBe('#328f97')
+    expect(prepared.style.fontFamily).toBe('Manrope, sans-serif')
+    expect(prepared.style.fontSize).toBe('12px')
 
     document.body.removeChild(svg)
   })

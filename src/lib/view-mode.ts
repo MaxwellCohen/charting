@@ -13,25 +13,35 @@ export function isChartViewMode(value: unknown): value is ChartViewMode {
 }
 
 /** Default stays `split` so existing gallery layout remains familiar. */
+/** Storage can throw (blocked cookies, private mode, quota); treat as absent. */
+function defaultStorage(): Storage | null {
+  try {
+    return typeof window === 'undefined' ? null : window.localStorage
+  } catch {
+    return null
+  }
+}
+
 export function getStoredChartViewMode(
-  storage: Pick<Storage, 'getItem'> | null | undefined = typeof window ===
-  'undefined'
-    ? null
-    : window.localStorage,
+  storage: Pick<Storage, 'getItem'> | null | undefined = defaultStorage(),
 ): ChartViewMode {
-  if (!storage) return 'split'
-  const stored = storage.getItem(CHART_VIEW_MODE_KEY)
-  return isChartViewMode(stored) ? stored : 'split'
+  try {
+    const stored = storage?.getItem(CHART_VIEW_MODE_KEY)
+    return isChartViewMode(stored) ? stored : 'split'
+  } catch {
+    return 'split'
+  }
 }
 
 export function setStoredChartViewMode(
   mode: ChartViewMode,
-  storage: Pick<Storage, 'setItem'> | null | undefined = typeof window ===
-  'undefined'
-    ? null
-    : window.localStorage,
+  storage: Pick<Storage, 'setItem'> | null | undefined = defaultStorage(),
 ): void {
-  storage?.setItem(CHART_VIEW_MODE_KEY, mode)
+  try {
+    storage?.setItem(CHART_VIEW_MODE_KEY, mode)
+  } catch {
+    // Preference just won't persist; still sync the open cards below.
+  }
   if (typeof window !== 'undefined') {
     window.dispatchEvent(
       new CustomEvent<ChartViewMode>(CHART_VIEW_MODE_EVENT, { detail: mode }),

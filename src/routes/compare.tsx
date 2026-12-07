@@ -85,13 +85,13 @@ function ComparePage() {
         </h1>
         <p className="mt-2 max-w-3xl text-(--sea-ink-soft)">
           Same data, two libraries—pick a chart type and scan the differences in
-          markup, interaction, and theming. Shareable via{' '}
+          defaults, interaction, and theming. Shareable via{' '}
           <code className="text-xs">?type=</code> in the URL.
         </p>
       </header>
 
       <div
-        role="radiogroup"
+        role="group"
         aria-label="Chart type"
         className="mb-5 flex flex-wrap gap-2"
       >
@@ -101,8 +101,7 @@ function ComparePage() {
             <button
               key={item.id}
               type="button"
-              role="radio"
-              aria-checked={selected}
+              aria-pressed={selected}
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                 selected
                   ? 'border-(--lagoon-deep) bg-(--chip-bg) text-(--sea-ink)'
@@ -140,7 +139,7 @@ function ComparePage() {
         <ComparePanel
           title="Highcharts"
           href="/highcharts"
-          hash={type}
+          hash={type === 'bar' ? 'column' : type}
           onExport={() => exportSide('highcharts', highchartsRef)}
         >
           <div ref={highchartsRef}>
